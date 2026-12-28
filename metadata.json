@@ -1,0 +1,6 @@
+{
+  "name": "PAYGCC",
+  "description": "Direct-to-bank online payment gateway and invoicing infrastructure for Bahrain and the GCC with zero percentage fees per sale.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
