@@ -61,7 +61,7 @@ export function ExploreCarousel({ onOpenContact }: ExploreCarouselProps) {
     <section className="overflow-hidden bg-white py-20 lg:py-24">
       <div className="mx-auto max-w-[1220px] px-5 sm:px-8">
         <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <h2 className="telr-heading text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.15] text-[#222222]">
+          <h2 className="telr-heading text-[clamp(2.1rem,3.6vw,2.9rem)] leading-[1.15] text-[#111111]">
             Explore the PAYGCC payment gateway
           </h2>
 
@@ -122,13 +122,15 @@ export function ExploreCarousel({ onOpenContact }: ExploreCarouselProps) {
 
                   <div className="flex flex-1 flex-col justify-between p-6">
                     <div>
-                      <h3 className="telr-heading text-[22px] text-[#222222]">{card.title}</h3>
-                      <p className="mt-3 text-[13.5px] leading-[1.65] text-[#5c6670]">{card.desc}</p>
+                      <h3 className="telr-heading text-[26px] leading-[1.2] text-[#111111]">
+                        {card.title}
+                      </h3>
+                      <p className="telr-body mt-3 text-[14px] leading-[1.65]">{card.desc}</p>
                     </div>
                     <button
                       type="button"
                       onClick={() => onOpenContact('contact')}
-                      className="mt-6 self-start font-display text-[13.5px] font-medium text-[#1FB98B] transition-colors hover:text-[#7364FF] cursor-pointer"
+                      className="mt-6 self-start font-display text-[14.5px] font-normal text-[#1FB98B] transition-colors hover:text-[#7364FF] cursor-pointer"
                     >
                       Learn more
                     </button>

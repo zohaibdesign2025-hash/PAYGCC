@@ -10,7 +10,7 @@ function LearnMoreLink({ onClick }: { onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="group mt-7 inline-flex items-center gap-2 font-display text-[13.5px] font-medium text-[#222222] transition-colors hover:text-[#1CB98A] cursor-pointer"
+      className="group mt-7 inline-flex items-center gap-2 font-display text-[14.5px] font-normal text-[#222222] transition-colors hover:text-[#1CB98A] cursor-pointer"
     >
       <span>Learn more</span>
       <span className="inline-flex items-center text-[#1FB98B]">
@@ -51,10 +51,10 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#54EFB7]/25 text-[#1CB98A] lg:mx-0">
               <Layers className="h-6 w-6" />
             </div>
-            <h2 className="telr-heading text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.2] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(2rem,3.2vw,2.65rem)] leading-[1.18] text-[#111111]">
               Quick &amp; Easy Setup
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-[1.7] text-[#5c6670] lg:mx-0">
+            <p className="telr-body mx-auto mt-4 max-w-md text-[15.5px] leading-[1.68] lg:mx-0">
               Our process is virtually seamless, so as not to interrupt the flow of business and
               ensure that you will not face any disconnections from your customers while migrating
               your payment system to PAYGCC.
@@ -69,10 +69,10 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#7364FF]/15 text-[#7364FF] lg:mx-0">
               <CheckCircle2 className="h-6 w-6" />
             </div>
-            <h2 className="telr-heading text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.2] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(2rem,3.2vw,2.65rem)] leading-[1.18] text-[#111111]">
               One Time Fees, No more expensive percentage per sale
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-[1.7] text-[#5c6670] lg:mx-0">
+            <p className="telr-body mx-auto mt-4 max-w-md text-[15.5px] leading-[1.68] lg:mx-0">
               No need to mess around with multiple contracts or fluctuating fees. We made things
               simple by asking you to sign directly with your local bank and we will connect your
               payment gateway directly with your bank account. One contract one service has it all.
@@ -123,10 +123,10 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#54EFB7]/25 text-[#1CB98A] lg:mx-0">
               <Shield className="h-6 w-6" />
             </div>
-            <h2 className="telr-heading text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.2] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(2rem,3.2vw,2.65rem)] leading-[1.18] text-[#111111]">
               Secure
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-[1.7] text-[#5c6670] lg:mx-0">
+            <p className="telr-body mx-auto mt-4 max-w-md text-[15.5px] leading-[1.68] lg:mx-0">
               We ensure that your data remains completely private and secure. PAYGCC connects
               directly with all payment gateways in Bahrain to protect debit and credit card
               transactions across the country.
@@ -141,10 +141,10 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#54EFB7]/25 text-[#1CB98A] lg:mx-0">
               <MessageSquare className="h-6 w-6" />
             </div>
-            <h2 className="telr-heading text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.2] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(2rem,3.2vw,2.65rem)] leading-[1.18] text-[#111111]">
               About PAYGCC Invoicing
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-[1.7] text-[#5c6670] lg:mx-0">
+            <p className="telr-body mx-auto mt-4 max-w-md text-[15.5px] leading-[1.68] lg:mx-0">
               PAYGCC is an online invoicing system for businesses to manage their payments by
               sending links to their clients via SMS &amp; EMAIL. Parents and schools can instantly
               register online, pay or collect school fees from anywhere &amp; manage records easily.
@@ -218,10 +218,10 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#54EFB7]/25 text-[#1CB98A] lg:mx-0">
               <CreditCard className="h-6 w-6" />
             </div>
-            <h2 className="telr-heading text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.2] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(2rem,3.2vw,2.65rem)] leading-[1.18] text-[#111111]">
               Alternative Financing
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-[1.7] text-[#5c6670] lg:mx-0">
+            <p className="telr-body mx-auto mt-4 max-w-md text-[15.5px] leading-[1.68] lg:mx-0">
               Offer your customers the chance to buy now and pay later through PAYGCC special
               financing feature.
             </p>
@@ -235,10 +235,10 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#54EFB7]/25 text-[#1CB98A] lg:mx-0">
               <Smartphone className="h-6 w-6" />
             </div>
-            <h2 className="telr-heading text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.2] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(2rem,3.2vw,2.65rem)] leading-[1.18] text-[#111111]">
               Upgraded Checkout Experience
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-[1.7] text-[#5c6670] lg:mx-0">
+            <p className="telr-body mx-auto mt-4 max-w-md text-[15.5px] leading-[1.68] lg:mx-0">
               PAYGCC ensures that your site is equipped for preparing payments at all times that
               permits your clients to pay anywhere and anytime.
             </p>
@@ -311,10 +311,10 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
             <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#54EFB7]/25 text-[#1CB98A] lg:mx-0">
               <Layers className="h-6 w-6" />
             </div>
-            <h2 className="telr-heading text-[clamp(1.85rem,3vw,2.5rem)] leading-[1.2] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(2rem,3.2vw,2.65rem)] leading-[1.18] text-[#111111]">
               Multiple ways to integrate
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-[14.5px] leading-[1.7] text-[#5c6670] lg:mx-0">
+            <p className="telr-body mx-auto mt-4 max-w-md text-[15.5px] leading-[1.68] lg:mx-0">
               Integrate PAYGCC Payment Gateway easily into Joomla, Magento, Custom API ERP,
               Opencart, WordPress, WooCommerce, Shopify, or PrestaShop.
             </p>

@@ -50,7 +50,7 @@ export function Hero({ onOpenContact }: HeroProps) {
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-8">
           {/* Left Hero Copy Column (exact Telr visual hierarchy with PAYGCC copy & colors) */}
           <div className="text-center lg:col-span-6 lg:text-left">
-            <h1 className="animate-hero-up font-display text-[clamp(2.4rem,4.3vw,3.55rem)] font-semibold leading-[1.12] tracking-[-0.025em] text-[#1FB98B]">
+            <h1 className="animate-hero-up font-display text-[clamp(2.35rem,4vw,3.3rem)] font-semibold leading-[1.15] tracking-[-0.015em] text-[#1FB98B]">
               The Latest Solution
               <br />
               to Simplify Online
@@ -58,7 +58,7 @@ export function Hero({ onOpenContact }: HeroProps) {
               Transactions
             </h1>
 
-            <p className="animate-hero-up animate-delay-100 mx-auto mt-6 max-w-md font-display text-[17px] font-normal leading-[1.6] text-[#5c6670] lg:mx-0">
+            <p className="animate-hero-up animate-delay-100 telr-body mx-auto mt-5 max-w-lg text-[19px] leading-[1.55] text-[#4a5568] sm:text-[20px] lg:mx-0">
               We take your business to a new level of convenience when accepting payments online.
             </p>
 
@@ -66,14 +66,14 @@ export function Hero({ onOpenContact }: HeroProps) {
             <div className="animate-hero-up animate-delay-200 mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
               <a
                 href="#features"
-                className="inline-flex h-[46px] min-w-[162px] items-center justify-center rounded-[5px] border border-slate-200 bg-white px-7 font-display text-[13.5px] font-semibold text-[#222222] shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#26C896] hover:text-[#1CB98A]"
+                className="inline-flex h-[46px] min-w-[162px] items-center justify-center rounded-[5px] border border-slate-200 bg-white px-7 font-display text-[13.5px] font-medium text-[#222222] shadow-[0_6px_18px_rgba(15,23,42,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#26C896] hover:text-[#1CB98A]"
               >
                 Learn More
               </a>
               <button
                 type="button"
                 onClick={() => onOpenContact('contact')}
-                className="inline-flex h-[46px] min-w-[162px] items-center justify-center rounded-[5px] bg-[#7364FF] px-7 font-display text-[13.5px] font-semibold text-white shadow-[0_8px_20px_rgba(115,100,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5E4FE8] cursor-pointer"
+                className="inline-flex h-[46px] min-w-[162px] items-center justify-center rounded-[5px] bg-[#7364FF] px-7 font-display text-[13.5px] font-medium text-white shadow-[0_8px_20px_rgba(115,100,255,0.28)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#5E4FE8] cursor-pointer"
               >
                 Discover More
               </button>

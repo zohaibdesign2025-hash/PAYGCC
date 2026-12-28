@@ -10,10 +10,10 @@ export function ClientsAndNumbers() {
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-[1220px] px-5 text-center sm:px-8">
           <Reveal>
-            <h2 className="telr-heading text-[clamp(1.65rem,2.4vw,2.1rem)] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(1.75rem,2.4vw,2rem)] text-[#111111]">
               Our customers
             </h2>
-            <p className="mx-auto mt-2.5 max-w-2xl text-[14.5px] text-[#5c6670]">
+            <p className="telr-body mx-auto mt-2.5 max-w-2xl text-[15px] leading-[1.6]">
               We Superpower enterprises and startups — 75% of Bahrain &amp; GCC startups online businesses
               are already using PAYGCC to accept secure online payments.
             </p>
@@ -40,7 +40,7 @@ export function ClientsAndNumbers() {
       <section className="bg-[#F7F8F7] py-16 lg:py-20">
         <div className="mx-auto max-w-[1140px] px-5 text-center sm:px-8">
           <Reveal>
-            <h2 className="telr-heading text-[clamp(1.65rem,2.4vw,2.1rem)] text-[#222222]">
+            <h2 className="telr-heading text-[clamp(1.75rem,2.4vw,2rem)] text-[#111111]">
               PAYGCC in numbers
             </h2>
           </Reveal>
@@ -48,10 +48,10 @@ export function ClientsAndNumbers() {
           <div className="mt-12 grid grid-cols-2 gap-8 md:grid-cols-4">
             {PAYGCC_STATS.map((stat, idx) => (
               <Reveal key={stat.label} delayMs={idx * 80}>
-                <p className="font-display text-[clamp(2.35rem,3.6vw,3.15rem)] font-medium leading-none tracking-tight text-[#1FB98B]">
+                <p className="font-display text-[clamp(2.5rem,3.8vw,3.25rem)] font-medium leading-[1.05] tracking-[-0.02em] text-[#1FB98B]">
                   <CountUpStat rawValue={stat.value} />
                 </p>
-                <p className="mt-3 font-display text-[15px] font-normal text-[#333333]">
+                <p className="telr-body mt-3 text-[16px] text-[#222222]">
                   {stat.label}
                 </p>
               </Reveal>
@@ -64,10 +64,10 @@ export function ClientsAndNumbers() {
       <section className="bg-white pb-16 pt-20 lg:pb-20 lg:pt-24">
         <div className="mx-auto max-w-[1040px] px-5 text-center sm:px-8">
           <Reveal>
-            <h2 className="telr-heading mx-auto max-w-2xl text-[clamp(2rem,3.3vw,2.85rem)] leading-[1.18] text-[#111111]">
+            <h2 className="telr-heading mx-auto max-w-3xl text-[clamp(2.1rem,3.5vw,3rem)] leading-[1.18] text-[#111111]">
               Ever-growing range of payment methods
             </h2>
-            <p className="mx-auto mt-4 max-w-xl text-[14.5px] leading-[1.6] text-[#5c6670]">
+            <p className="telr-body mx-auto mt-4 max-w-xl text-[15.5px] leading-[1.6]">
               PAYGCC invoice system is integrated with all payment gateways in Bahrain powered to
               accept debit &amp; credit cards across the country.
             </p>
@@ -86,7 +86,7 @@ export function ClientsAndNumbers() {
           <Reveal delayMs={150}>
             <a
               href="#features"
-              className="group mt-14 inline-flex flex-col items-center gap-2 font-display text-[20px] font-normal text-[#1FB98B] transition-colors hover:text-[#7364FF]"
+              className="group mt-14 inline-flex flex-col items-center gap-2 font-display text-[22px] font-light tracking-[-0.01em] text-[#1FB98B] transition-colors hover:text-[#7364FF]"
             >
               <span>Explore the PAYGCC payment gateway</span>
               <ArrowDown className="h-5 w-5 transition-transform duration-200 group-hover:translate-y-1" />

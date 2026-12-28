@@ -31,7 +31,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
               <a
                 key={link.href}
                 href={link.href}
-                className="font-display text-[13.5px] font-medium text-[#222222] transition-colors hover:text-[#1CB98A] whitespace-nowrap shrink-0"
+                className="font-sans text-[14px] font-normal text-[#333333] transition-colors hover:text-[#1CB98A] whitespace-nowrap shrink-0"
               >
                 {link.label}
               </a>
@@ -43,7 +43,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
         <div className="hidden lg:flex items-center gap-3 shrink-0">
           <a
             href="tel:+97317404977"
-            className="inline-flex items-center gap-1.5 px-2 font-display text-[12.5px] font-medium text-[#1DB385] hover:text-[#15936d] whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-2 font-sans text-[13px] font-normal text-[#1DB385] hover:text-[#15936d] whitespace-nowrap shrink-0"
           >
             <MessageCircle className="h-3.5 w-3.5" />
             <span>+973 17404 977</span>
@@ -52,7 +52,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenContact('trial')}
-            className="inline-flex h-[38px] items-center justify-center rounded-[5px] border border-slate-200 bg-white px-4 font-display text-[12.5px] font-semibold text-[#222222] shadow-xs transition-colors hover:border-[#7364FF] hover:text-[#7364FF] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-[38px] items-center justify-center rounded-[5px] border border-slate-200 bg-white px-4 font-display text-[13px] font-medium text-[#222222] shadow-xs transition-colors hover:border-[#7364FF] hover:text-[#7364FF] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Try For Free
           </button>
@@ -60,7 +60,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
           <button
             type="button"
             onClick={() => onOpenContact('contact')}
-            className="inline-flex h-[38px] items-center justify-center rounded-[5px] bg-[#26C896] px-5 font-display text-[12.5px] font-semibold text-white transition-colors hover:bg-[#1EB284] whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex h-[38px] items-center justify-center rounded-[5px] bg-[#26C896] px-5 font-display text-[13px] font-medium text-white transition-colors hover:bg-[#1EB284] whitespace-nowrap shrink-0 cursor-pointer"
           >
             Get In Touch
           </button>

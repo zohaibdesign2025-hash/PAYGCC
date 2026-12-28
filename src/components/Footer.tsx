@@ -46,7 +46,7 @@ export function Footer({ onOpenContact, onOpenLegal }: FooterProps) {
           <div className="mt-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
             {/* Contact Us */}
             <div>
-              <h3 className="font-display text-[12px] font-bold tracking-wider text-white">
+              <h3 className="font-display text-[12px] font-semibold tracking-wider text-white">
                 CONTACT US
               </h3>
               <p className="mt-4 text-[13px] leading-relaxed text-slate-300">
@@ -67,10 +67,10 @@ export function Footer({ onOpenContact, onOpenLegal }: FooterProps) {
 
             {/* Solutions for */}
             <div>
-              <h3 className="font-display text-[12px] font-bold tracking-wider text-white">
+              <h3 className="font-display text-[12px] font-semibold tracking-wider text-white">
                 Solutions for
               </h3>
-              <ul className="mt-4 space-y-2 text-[13px] text-slate-300">
+              <ul className="mt-4 space-y-2.5 font-sans text-[13px] font-light text-slate-300">
                 {SOLUTIONS_FOR_LINKS.map((item) => (
                   <li key={item}>
                     <a href="#plugins" className="hover:text-[#54EFB7] transition-colors">
@@ -83,10 +83,10 @@ export function Footer({ onOpenContact, onOpenLegal }: FooterProps) {
 
             {/* Payment Gateway solutions */}
             <div>
-              <h3 className="font-display text-[12px] font-bold tracking-wider text-white">
+              <h3 className="font-display text-[12px] font-semibold tracking-wider text-white">
                 Payment Gateway solutions
               </h3>
-              <ul className="mt-4 space-y-2 text-[13px] text-slate-300">
+              <ul className="mt-4 space-y-2.5 font-sans text-[13px] font-light text-slate-300">
                 {GATEWAY_SOLUTIONS_LINKS.map((item) => (
                   <li key={item}>
                     <a href="#features" className="hover:text-[#54EFB7] transition-colors">
@@ -99,7 +99,7 @@ export function Footer({ onOpenContact, onOpenLegal }: FooterProps) {
 
             {/* Newsletter + Social Icons */}
             <div>
-              <h3 className="font-display text-[12px] font-bold tracking-wider text-white">
+              <h3 className="font-display text-[12px] font-semibold tracking-wider text-white">
                 Sign up for Newsletter
               </h3>
               <form onSubmit={handleSubscribe} noValidate className="mt-4">
