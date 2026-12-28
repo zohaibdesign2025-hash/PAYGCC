@@ -1,7 +1,8 @@
 import { ArrowDown } from 'lucide-react';
-import { PaymentBadgeSvg } from './BrandAssets';
+import { ClientsCarousel } from './ClientsCarousel';
 import { CountUpStat, Reveal } from './MotionPrimitives';
-import { PAYGCC_CLIENTS, PAYGCC_STATS, PAYMENT_METHOD_GRID } from '../data/paygccContent';
+import { PaymentMethodsMarquee } from './PaymentMethodsMarquee';
+import { PAYGCC_STATS } from '../data/paygccContent';
 
 export function ClientsAndNumbers() {
   return (
@@ -19,20 +20,9 @@ export function ClientsAndNumbers() {
             </p>
           </Reveal>
 
-          <div className="mt-10 grid grid-cols-2 items-center justify-items-center gap-8 sm:grid-cols-3 lg:grid-cols-5">
-            {PAYGCC_CLIENTS.map((client, idx) => (
-              <Reveal key={client.name} delayMs={idx * 70}>
-                <div className="flex h-16 items-center justify-center px-3 transition-transform duration-200 hover:-translate-y-1">
-                  <img
-                    src={client.src}
-                    alt={client.name}
-                    referrerPolicy="no-referrer"
-                    className={client.imgClass}
-                  />
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delayMs={80} className="mt-10">
+            <ClientsCarousel theme="light" />
+          </Reveal>
         </div>
       </section>
 
@@ -73,15 +63,9 @@ export function ClientsAndNumbers() {
             </p>
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-            {PAYMENT_METHOD_GRID.map((method, idx) => (
-              <Reveal key={method.id} delayMs={idx * 45} direction="scale">
-                <div className="flex h-[74px] items-center justify-center rounded-[10px] border border-slate-100 bg-white px-4 shadow-[0_6px_22px_rgba(15,23,42,0.05)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(15,23,42,0.09)]">
-                  <PaymentBadgeSvg id={method.id} className="h-8 w-auto max-w-full" />
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          <Reveal delayMs={90} className="mt-12">
+            <PaymentMethodsMarquee variant="card" />
+          </Reveal>
 
           <Reveal delayMs={150}>
             <a

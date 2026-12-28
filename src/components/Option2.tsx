@@ -3,21 +3,20 @@ import {
   ArrowRight,
   CreditCard,
   Layers,
+  Menu,
   MessageSquare,
   Minus,
   Plus,
   Shield,
   Sparkles,
   Twitter,
+  X,
 } from 'lucide-react';
 import { PaygccLogo, PaymentBadgeSvg } from './BrandAssets';
+import { ClientsCarousel } from './ClientsCarousel';
 import { CountUpStat, Reveal } from './MotionPrimitives';
-import {
-  PAYGCC_CLIENTS,
-  PAYGCC_FAQS,
-  PAYGCC_STATS,
-  PAYMENT_METHOD_GRID,
-} from '../data/paygccContent';
+import { PaymentMethodsMarquee } from './PaymentMethodsMarquee';
+import { PAYGCC_FAQS, PAYGCC_STATS } from '../data/paygccContent';
 
 interface Option2Props {
   onOpenContact: (mode?: 'contact' | 'trial') => void;
@@ -44,6 +43,7 @@ const PLUGIN_LIST = [
 
 export function Option2({ onOpenContact }: Option2Props) {
   const [openFaqIdx, setOpenFaqIdx] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <div
@@ -62,7 +62,7 @@ export function Option2({ onOpenContact }: Option2Props) {
           </a>
 
           {/* Center: Pill nav group with solid white active pill */}
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-2">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-2">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.label}
@@ -78,15 +78,59 @@ export function Option2({ onOpenContact }: Option2Props) {
             ))}
           </nav>
 
-          {/* Right: Bright PAYGCC Mint pill CTA matching reference pill shape */}
-          <button
-            type="button"
-            onClick={() => onOpenContact('contact')}
-            className="inline-flex h-[40px] items-center justify-center rounded-full bg-[#54EFB7] px-6 text-[13px] font-semibold text-[#0a0b0f] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3ee4a9] whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            Get In Touch
-          </button>
+          {/* Right: Bright PAYGCC Mint pill CTA + Mobile Menu trigger */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => onOpenContact('contact')}
+              className="hidden h-[40px] items-center justify-center rounded-full bg-[#54EFB7] px-5 text-[13px] font-semibold text-[#0a0b0f] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#3ee4a9] whitespace-nowrap shrink-0 cursor-pointer sm:inline-flex sm:px-6"
+            >
+              Get In Touch
+            </button>
+
+            <button
+              type="button"
+              aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white transition-colors hover:bg-white/10 lg:hidden cursor-pointer"
+            >
+              {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
+
+        {/* Mobile Dark Dropdown Drawer */}
+        {mobileMenuOpen && (
+          <div className="animate-menu-drop border-t border-white/10 bg-[#0a0b0f] px-5 py-4 lg:hidden">
+            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+              {NAV_ITEMS.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex min-h-[42px] items-center rounded-xl px-4 text-[14px] font-medium transition-colors ${
+                    item.active
+                      ? 'bg-white text-[#0a0b0f]'
+                      : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenContact('contact');
+              }}
+              className="mt-3 flex h-[44px] w-full items-center justify-center rounded-full bg-[#54EFB7] text-[13.5px] font-semibold text-[#0a0b0f] cursor-pointer"
+            >
+              Get In Touch
+            </button>
+          </div>
+        )}
       </header>
 
       {/* ══════════════════════════════════════════════════════════════════
@@ -130,37 +174,39 @@ export function Option2({ onOpenContact }: Option2Props) {
             {/* Left Wide Dark Card — Dual tilted cards + Option 1 value copy */}
             <div className="animate-hero-up animate-delay-200 relative overflow-hidden rounded-[26px] border border-white/10 bg-[#14151c] p-6 sm:p-9 lg:col-span-8">
               <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12">
-                <div className="relative flex min-h-[250px] items-center justify-center md:col-span-7">
-                  {/* Back dark slate card */}
-                  <div className="animate-float-soft absolute left-0 top-2 flex h-[230px] w-[170px] -rotate-[8deg] flex-col justify-between rounded-[20px] border border-white/15 bg-gradient-to-br from-[#2a3944] to-[#171d24] p-4 shadow-2xl sm:left-4 sm:h-[250px] sm:w-[190px]">
-                    <div className="flex justify-end">
-                      <Sparkles className="h-4 w-4 text-[#54EFB7]" />
+                <div className="md:col-span-7">
+                  <div className="relative mx-auto h-[250px] w-full max-w-[300px] sm:h-[275px] sm:max-w-[365px]">
+                    {/* Back dark slate card */}
+                    <div className="animate-float-soft absolute left-0 top-1 flex h-[215px] w-[155px] -rotate-[8deg] flex-col justify-between rounded-[20px] border border-white/15 bg-gradient-to-br from-[#2a3944] to-[#171d24] p-3.5 shadow-2xl sm:h-[250px] sm:w-[190px] sm:p-4">
+                      <div className="flex justify-end">
+                        <Sparkles className="h-4 w-4 text-[#54EFB7]" />
+                      </div>
+                      <div className="flex h-[112px] items-center justify-center rounded-xl bg-white p-2 shadow-inner sm:h-[125px]">
+                        <img
+                          src="/assets/paygcc/ill-hero-pay.png"
+                          alt="PAYGCC mobile payment illustration showing BENEFIT, Visa, Mastercard, and mada"
+                          referrerPolicy="no-referrer"
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                      <p className="text-[11px] font-semibold tracking-wider text-slate-200 sm:text-[12px]">
+                        PAYGCC
+                      </p>
                     </div>
-                    <div className="flex h-[125px] items-center justify-center rounded-xl bg-white p-2 shadow-inner">
-                      <img
-                        src="/assets/paygcc/ill-hero-pay.png"
-                        alt="PAYGCC mobile payment illustration showing BENEFIT, Visa, Mastercard, and mada"
-                        referrerPolicy="no-referrer"
-                        className="h-full w-full object-contain"
-                      />
-                    </div>
-                    <p className="text-[12px] font-semibold tracking-wider text-slate-200">
-                      PAYGCC
-                    </p>
-                  </div>
 
-                  {/* Front metallic-to-purple PAYGCC card */}
-                  <div className="animate-float-gentle relative left-14 top-6 flex h-[230px] w-[175px] -rotate-[5deg] flex-col justify-between overflow-hidden rounded-[20px] border border-white/25 bg-gradient-to-br from-[#a1a4ad] via-[#4b4e5a] to-[#23252f] p-4 shadow-[0_24px_50px_rgba(0,0,0,0.55)] sm:left-16 sm:h-[255px] sm:w-[195px]">
-                    <div className="absolute inset-y-4 right-0 flex w-[62%] flex-col items-center justify-center gap-3 rounded-l-2xl bg-[#7364FF] p-3 shadow-inner">
-                      <PaygccLogo className="h-9 w-auto brightness-0 invert" />
-                      <span className="text-[10px] font-semibold tracking-widest text-white/90">
-                        0% Extra Fee
-                      </span>
+                    {/* Front metallic-to-purple PAYGCC card */}
+                    <div className="animate-float-gentle absolute right-0 top-6 flex h-[215px] w-[158px] -rotate-[5deg] flex-col justify-between overflow-hidden rounded-[20px] border border-white/25 bg-gradient-to-br from-[#a1a4ad] via-[#4b4e5a] to-[#23252f] p-3.5 shadow-[0_24px_50px_rgba(0,0,0,0.55)] sm:h-[255px] sm:w-[195px] sm:p-4">
+                      <div className="absolute inset-y-3.5 right-0 flex w-[62%] flex-col items-center justify-center gap-2.5 rounded-l-2xl bg-[#7364FF] p-2.5 shadow-inner sm:inset-y-4 sm:gap-3 sm:p-3">
+                        <PaygccLogo className="h-8 w-auto brightness-0 invert sm:h-9" />
+                        <span className="text-center text-[9px] font-semibold tracking-widest text-white/90 sm:text-[10px]">
+                          0% Extra Fee
+                        </span>
+                      </div>
+                      <Sparkles className="relative z-10 h-4 w-4 text-[#54EFB7]" />
+                      <p className="relative z-10 text-[11px] font-semibold tracking-wider text-white sm:text-[12px]">
+                        PAYGCC
+                      </p>
                     </div>
-                    <Sparkles className="relative z-10 h-4 w-4 text-[#54EFB7]" />
-                    <p className="relative z-10 text-[12px] font-semibold tracking-wider text-white">
-                      PAYGCC
-                    </p>
                   </div>
                 </div>
 
@@ -231,20 +277,8 @@ export function Option2({ onOpenContact }: Option2Props) {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-9 lg:justify-end">
-                {PAYGCC_CLIENTS.map((client) => (
-                  <div
-                    key={client.name}
-                    className="flex h-10 items-center justify-center rounded-md bg-white/95 px-3 py-1.5 shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
-                  >
-                    <img
-                      src={client.src}
-                      alt={client.name}
-                      referrerPolicy="no-referrer"
-                      className="h-6 w-auto max-w-[110px] object-contain"
-                    />
-                  </div>
-                ))}
+              <div className="w-full min-w-0 flex-1">
+                <ClientsCarousel theme="dark" compact />
               </div>
             </div>
           </div>
@@ -312,15 +346,9 @@ export function Option2({ onOpenContact }: Option2Props) {
               </p>
             </Reveal>
 
-            <div className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
-              {PAYMENT_METHOD_GRID.map((method, idx) => (
-                <Reveal key={method.id} delayMs={idx * 40} direction="scale">
-                  <div className="flex h-[74px] items-center justify-center rounded-2xl border border-slate-200/70 bg-white px-4 shadow-[0_6px_20px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-1 hover:border-[#54EFB7]">
-                    <PaymentBadgeSvg id={method.id} className="h-8 w-auto max-w-full" />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+            <Reveal delayMs={90} className="mt-10">
+              <PaymentMethodsMarquee variant="rounded" />
+            </Reveal>
           </div>
         </div>
       </section>
@@ -332,47 +360,46 @@ export function Option2({ onOpenContact }: Option2Props) {
       <section id="features" className="overflow-hidden bg-white py-16 lg:py-24">
         <div className="mx-auto max-w-[1140px] px-5 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
-            {/* Left: Fanned trio of tilted cards matching Option 2 reference */}
-            <Reveal
-              direction="left"
-              className="relative flex min-h-[380px] items-center justify-center lg:col-span-6"
-            >
-              {/* Back soft purple card */}
-              <div className="animate-float-soft absolute left-[38%] top-2 flex h-[310px] w-[205px] rotate-[16deg] flex-col justify-between rounded-[22px] bg-gradient-to-br from-[#EDE9FE] to-[#CFC7FF] p-5 shadow-xl">
-                <span className="text-[11px] font-bold tracking-widest text-[#314655]/80">
-                  PAYGCC
-                </span>
-                <div className="flex items-center justify-between">
-                  <div className="h-7 w-9 rounded bg-white/80" />
-                  <PaymentBadgeSvg id="visa" className="h-4 w-auto" />
-                </div>
-              </div>
-
-              {/* Middle mint card */}
-              <div className="animate-float-gentle absolute left-[22%] top-6 flex h-[315px] w-[210px] -rotate-[4deg] flex-col justify-between rounded-[22px] bg-gradient-to-br from-[#8FF7D0] to-[#27CE9A] p-5 shadow-2xl">
-                <span className="text-[11px] font-bold tracking-widest text-[#114233]">
-                  PAYGCC
-                </span>
-                <div className="flex items-center justify-between">
-                  <div className="h-7 w-9 rounded bg-white/75" />
-                  <PaymentBadgeSvg id="mastercard" className="h-5 w-auto" />
-                </div>
-              </div>
-
-              {/* Front dark slate card */}
-              <div className="animate-float-soft absolute left-[4%] top-16 flex h-[310px] w-[205px] -rotate-[24deg] flex-col justify-between rounded-[22px] bg-gradient-to-br from-[#314655] to-[#111820] p-5 text-white shadow-[0_26px_55px_rgba(15,23,42,0.35)]">
-                <span className="text-[11px] font-bold tracking-widest text-[#54EFB7]">
-                  PAYGCC
-                </span>
-                <div className="space-y-3">
+            {/* Left: Fanned trio of tilted cards centered cleanly on every screen width */}
+            <Reveal direction="left" className="lg:col-span-6">
+              <div className="relative mx-auto h-[265px] w-full max-w-[300px] sm:h-[365px] sm:max-w-[440px]">
+                {/* Back soft purple card */}
+                <div className="animate-float-soft absolute right-0 top-1 flex h-[210px] w-[142px] rotate-[16deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#EDE9FE] to-[#CFC7FF] p-4 shadow-xl sm:h-[310px] sm:w-[205px] sm:rounded-[22px] sm:p-5">
+                  <span className="text-[10px] font-bold tracking-widest text-[#314655]/80 sm:text-[11px]">
+                    PAYGCC
+                  </span>
                   <div className="flex items-center justify-between">
-                    <PaymentBadgeSvg
-                      id="benefit"
-                      className="h-5 w-auto rounded bg-white px-1 py-0.5"
-                    />
-                    <CreditCard className="h-5 w-5 text-white/70" />
+                    <div className="h-5 w-7 rounded bg-white/80 sm:h-7 sm:w-9" />
+                    <PaymentBadgeSvg id="visa" className="h-3.5 w-auto sm:h-4" />
                   </div>
-                  <p className="text-[10px] text-slate-300">Direct Bank Account</p>
+                </div>
+
+                {/* Middle mint card */}
+                <div className="animate-float-gentle absolute left-1/2 top-4 flex h-[215px] w-[145px] -translate-x-1/2 -rotate-[4deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#8FF7D0] to-[#27CE9A] p-4 shadow-2xl sm:top-6 sm:h-[315px] sm:w-[210px] sm:rounded-[22px] sm:p-5">
+                  <span className="text-[10px] font-bold tracking-widest text-[#114233] sm:text-[11px]">
+                    PAYGCC
+                  </span>
+                  <div className="flex items-center justify-between">
+                    <div className="h-5 w-7 rounded bg-white/75 sm:h-7 sm:w-9" />
+                    <PaymentBadgeSvg id="mastercard" className="h-4 w-auto sm:h-5" />
+                  </div>
+                </div>
+
+                {/* Front dark slate card */}
+                <div className="animate-float-soft absolute left-0 top-10 flex h-[210px] w-[142px] -rotate-[22deg] flex-col justify-between rounded-[20px] bg-gradient-to-br from-[#314655] to-[#111820] p-4 text-white shadow-[0_26px_55px_rgba(15,23,42,0.35)] sm:top-14 sm:h-[310px] sm:w-[205px] sm:rounded-[22px] sm:p-5">
+                  <span className="text-[10px] font-bold tracking-widest text-[#54EFB7] sm:text-[11px]">
+                    PAYGCC
+                  </span>
+                  <div className="space-y-2 sm:space-y-3">
+                    <div className="flex items-center justify-between">
+                      <PaymentBadgeSvg
+                        id="benefit"
+                        className="h-4 w-auto rounded bg-white px-1 py-0.5 sm:h-5"
+                      />
+                      <CreditCard className="h-4 w-4 text-white/70 sm:h-5 sm:w-5" />
+                    </div>
+                    <p className="text-[9px] text-slate-300 sm:text-[10px]">Direct Bank Account</p>
+                  </div>
                 </div>
               </div>
             </Reveal>
@@ -453,12 +480,12 @@ export function Option2({ onOpenContact }: Option2Props) {
                     </p>
                   </div>
 
-                  <div className="hidden justify-center sm:col-span-5 sm:flex">
+                  <div className="flex justify-center sm:col-span-5">
                     <img
                       src="/assets/paygcc/ill-balloon.png"
                       alt="One Time Fees hot air balloon illustration"
                       referrerPolicy="no-referrer"
-                      className="animate-float-gentle h-[215px] w-auto object-contain drop-shadow-xl"
+                      className="animate-float-gentle h-[165px] w-auto object-contain drop-shadow-xl sm:h-[215px]"
                     />
                   </div>
                 </div>
@@ -779,25 +806,27 @@ export function Option2({ onOpenContact }: Option2Props) {
                     </button>
                     <a
                       href="tel:+97317404977"
-                      className="inline-flex h-[42px] items-center justify-center rounded-full border border-[#0a0b0f]/25 bg-white/35 px-5 text-[11px] font-bold tracking-wide text-[#0a0b0f] backdrop-blur-xs transition-colors hover:bg-white/65"
+                      className="inline-flex min-h-[42px] items-center justify-center rounded-full border border-[#0a0b0f]/25 bg-white/35 px-5 py-2 text-center text-[11px] font-bold leading-tight tracking-wide text-[#0a0b0f] backdrop-blur-xs transition-colors hover:bg-white/65"
                     >
                       GOT A QUESTION? GIVE US A CALL ON +973 17 404 977
                     </a>
                   </div>
                 </div>
 
-                {/* Tilted dual cards matching reference banner right side */}
-                <div className="relative flex min-h-[210px] items-center justify-center lg:col-span-5">
-                  <div className="animate-float-soft absolute right-8 top-10 h-[150px] w-[230px] rotate-[-14deg] rounded-[18px] bg-gradient-to-br from-[#7364FF] to-[#4F41D4] p-4 shadow-2xl">
-                    <p className="text-[11px] font-bold tracking-widest text-white/85">
-                      PAYGCC · 0%
-                    </p>
-                  </div>
-                  <div className="animate-float-gentle relative -top-4 left-6 flex h-[150px] w-[230px] rotate-[16deg] flex-col justify-between rounded-[18px] bg-gradient-to-br from-[#314655] to-[#0a0b0f] p-5 text-white shadow-2xl">
-                    <PaygccLogo className="h-6 w-auto" />
-                    <div className="flex items-center justify-between text-[10px] text-slate-300">
-                      <span>Direct Bank Account</span>
-                      <span className="text-[#54EFB7]">Kingdom of Bahrain</span>
+                {/* Tilted dual cards centered cleanly on every viewport */}
+                <div className="lg:col-span-5">
+                  <div className="relative mx-auto h-[175px] w-full max-w-[270px] sm:h-[210px] sm:max-w-[330px]">
+                    <div className="animate-float-soft absolute left-0 top-10 h-[118px] w-[180px] -rotate-[14deg] rounded-[16px] bg-gradient-to-br from-[#7364FF] to-[#4F41D4] p-3.5 shadow-2xl sm:top-11 sm:h-[150px] sm:w-[230px] sm:rounded-[18px] sm:p-4">
+                      <p className="text-[10px] font-bold tracking-widest text-white/85 sm:text-[11px]">
+                        PAYGCC · 0%
+                      </p>
+                    </div>
+                    <div className="animate-float-gentle absolute right-0 top-0 flex h-[118px] w-[180px] rotate-[14deg] flex-col justify-between rounded-[16px] bg-gradient-to-br from-[#314655] to-[#0a0b0f] p-4 text-white shadow-2xl sm:h-[150px] sm:w-[230px] sm:rounded-[18px] sm:p-5">
+                      <PaygccLogo className="h-5 w-auto sm:h-6" />
+                      <div className="flex items-center justify-between text-[9px] text-slate-300 sm:text-[10px]">
+                        <span>Direct Bank</span>
+                        <span className="text-[#54EFB7]">Bahrain</span>
+                      </div>
                     </div>
                   </div>
                 </div>

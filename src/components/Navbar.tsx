@@ -26,7 +26,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
             <PaygccLogo className="h-9 w-auto" />
           </a>
 
-          <nav aria-label="Main navigation" className="hidden md:flex items-center gap-6 lg:gap-7">
+          <nav aria-label="Main navigation" className="hidden lg:flex items-center gap-6 xl:gap-7">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -78,7 +78,7 @@ export function Navbar({ onOpenContact }: NavbarProps) {
       </div>
 
       {open && (
-        <div className="border-t border-slate-100 bg-white px-5 py-4 lg:hidden">
+        <div className="animate-menu-drop border-t border-slate-100 bg-white px-5 py-4 shadow-lg lg:hidden">
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a

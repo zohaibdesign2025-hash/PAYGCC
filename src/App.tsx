@@ -73,12 +73,12 @@ export default function App() {
       <div
         role="group"
         aria-label="Design option switcher"
-        className="fixed bottom-5 left-5 z-40 inline-flex items-center rounded-full border border-slate-200/80 bg-white/95 p-1 shadow-[0_10px_28px_rgba(15,23,42,0.16)] backdrop-blur-md"
+        className="fixed bottom-4 left-3 z-40 inline-flex items-center rounded-full border border-slate-200/80 bg-white/95 p-0.5 shadow-[0_10px_28px_rgba(15,23,42,0.16)] backdrop-blur-md sm:bottom-5 sm:left-5 sm:p-1"
       >
         <button
           type="button"
           onClick={() => switchOption('option1')}
-          className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+          className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer sm:px-3.5 sm:text-[12px] ${
             designOption === 'option1'
               ? 'bg-[#314655] text-white'
               : 'text-slate-600 hover:text-slate-950'
@@ -89,7 +89,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => switchOption('option2')}
-          className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+          className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer sm:px-3.5 sm:text-[12px] ${
             designOption === 'option2'
               ? 'bg-[#0a0b0f] text-[#54EFB7]'
               : 'text-slate-600 hover:text-slate-950'
@@ -100,7 +100,7 @@ export default function App() {
         <button
           type="button"
           onClick={() => switchOption('option3')}
-          className={`rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+          className={`rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition-all duration-200 whitespace-nowrap cursor-pointer sm:px-3.5 sm:text-[12px] ${
             designOption === 'option3'
               ? 'bg-[#54EFB7] text-[#0d2f24]'
               : 'text-slate-600 hover:text-slate-950'

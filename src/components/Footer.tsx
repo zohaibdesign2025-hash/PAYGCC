@@ -197,19 +197,19 @@ export function Footer({ onOpenContact, onOpenLegal }: FooterProps) {
       </footer>
 
       {/* Floating bottom-right WhatsApp & Scroll-to-Top buttons (exact original PAYGCC + Telr detail) */}
-      <div className="fixed bottom-5 right-5 z-30 flex flex-col gap-2">
+      <div className="fixed bottom-4 right-3 z-30 flex flex-col gap-1.5 sm:bottom-5 sm:right-5 sm:gap-2">
         <a
           href="tel:+97317404977"
           aria-label="WhatsApp support +973 17404 977"
-          className="flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105"
+          className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 sm:h-10 sm:w-10"
         >
-          <MessageCircle className="h-5 w-5" />
+          <MessageCircle className="h-4 w-4 sm:h-5 sm:w-5" />
         </a>
         <button
           type="button"
           aria-label="Scroll to top"
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          className="flex h-10 w-10 items-center justify-center rounded-[4px] bg-[#7364FF] text-white shadow-lg transition-transform hover:scale-105 cursor-pointer"
+          className="flex h-9 w-9 items-center justify-center rounded-[4px] bg-[#7364FF] text-white shadow-lg transition-transform hover:scale-105 cursor-pointer sm:h-10 sm:w-10"
         >
           <ArrowUp className="h-4 w-4" />
         </button>

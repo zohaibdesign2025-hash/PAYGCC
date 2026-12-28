@@ -100,21 +100,21 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
         {/* ROW 3 — Image Left | Text Right (Secure & Private — mirrors Telr | Secure) */}
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal direction="left" className="flex justify-center lg:col-span-6">
-            <div className="relative flex aspect-[1.08/1] w-full max-w-[430px] items-center justify-center overflow-hidden rounded-[42px] bg-gradient-to-br from-[#54EFB7] via-[#27CE9A] to-[#119973] p-8 shadow-[0_18px_45px_rgba(39,206,154,0.2)]">
+            <div className="relative flex min-h-[290px] w-full max-w-[430px] items-center justify-center overflow-hidden rounded-[34px] bg-gradient-to-br from-[#54EFB7] via-[#27CE9A] to-[#119973] p-5 shadow-[0_18px_45px_rgba(39,206,154,0.2)] sm:aspect-[1.08/1] sm:rounded-[42px] sm:p-8">
               {/* Stylized floating bank card */}
-              <div className="animate-float-soft relative mt-10 w-[290px] -translate-x-4 rounded-2xl bg-gradient-to-br from-white/95 to-[#E9F9F3] p-5 shadow-[0_20px_40px_rgba(0,0,0,0.14)]">
+              <div className="animate-float-soft relative mt-8 w-full max-w-[260px] rounded-2xl bg-gradient-to-br from-white/95 to-[#E9F9F3] p-5 shadow-[0_20px_40px_rgba(0,0,0,0.14)] sm:mt-10 sm:max-w-[290px] sm:-translate-x-4">
                 <div className="flex items-center justify-between">
                   <div className="h-8 w-10 rounded-md bg-gradient-to-br from-[#7364FF]/70 to-[#54EFB7]/90" />
                   <Wifi className="h-5 w-5 rotate-90 text-slate-500" />
                 </div>
-                <p className="mt-10 font-display text-[17px] font-semibold tracking-widest text-[#314655]">
+                <p className="mt-8 font-display text-[16px] font-semibold tracking-widest text-[#314655] sm:mt-10 sm:text-[17px]">
                   3455 3456
                 </p>
                 <p className="mt-1 text-[10px] font-medium text-slate-500">Direct Bank Account</p>
               </div>
               {/* Floating lock badge */}
-              <div className="animate-float-gentle absolute right-10 top-12 flex h-16 w-16 items-center justify-center rounded-full bg-white text-[#1CB98A] shadow-[0_12px_28px_rgba(0,0,0,0.16)]">
-                <Lock className="h-7 w-7" />
+              <div className="animate-float-gentle absolute right-5 top-5 flex h-12 w-12 items-center justify-center rounded-full bg-white text-[#1CB98A] shadow-[0_12px_28px_rgba(0,0,0,0.16)] sm:right-10 sm:top-12 sm:h-16 sm:w-16">
+                <Lock className="h-5 w-5 sm:h-7 sm:w-7" />
               </div>
             </div>
           </Reveal>
@@ -265,12 +265,12 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
           </Reveal>
 
           <Reveal direction="right" className="order-1 flex justify-center lg:order-2 lg:col-span-6">
-            <div className="flex aspect-[1.08/1] w-full max-w-[430px] items-center justify-center rounded-[42px] bg-gradient-to-br from-[#54EFB7]/35 via-[#27CE9A]/25 to-[#7364FF]/15 p-6 shadow-[0_18px_45px_rgba(39,206,154,0.16)] sm:p-8">
+            <div className="flex min-h-[290px] w-full max-w-[430px] items-center justify-center rounded-[34px] bg-gradient-to-br from-[#54EFB7]/35 via-[#27CE9A]/25 to-[#7364FF]/15 p-5 shadow-[0_18px_45px_rgba(39,206,154,0.16)] sm:aspect-[1.08/1] sm:rounded-[42px] sm:p-8">
               <img
                 src="/assets/paygcc/ill-phone-solution.png"
                 alt="Online Business Payment Solution phone illustration with PrestaShop, Magento, OpenCart, Shopify, and WooCommerce"
                 referrerPolicy="no-referrer"
-                className="animate-float-gentle h-[340px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.16)] sm:h-[365px]"
+                className="animate-float-gentle h-[270px] w-auto object-contain drop-shadow-[0_18px_28px_rgba(15,23,42,0.16)] sm:h-[340px] lg:h-[365px]"
               />
             </div>
           </Reveal>
@@ -279,12 +279,12 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
         {/* ROW 7 — Image Left | Text Right (Multiple ways to integrate — mirrors Telr's final row) */}
         <div id="plugins" className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal direction="left" className="flex justify-center lg:col-span-6">
-            <div className="flex aspect-[1.08/1] w-full max-w-[430px] items-center justify-center rounded-[42px] bg-gradient-to-br from-[#54EFB7] via-[#27CE9A] to-[#7364FF]/80 p-8 shadow-[0_18px_45px_rgba(39,206,154,0.2)]">
-              <div className="animate-float-soft w-full max-w-[295px] rounded-2xl bg-white p-5 shadow-[0_18px_40px_rgba(0,0,0,0.14)]">
+            <div className="flex min-h-[290px] w-full max-w-[430px] items-center justify-center rounded-[34px] bg-gradient-to-br from-[#54EFB7] via-[#27CE9A] to-[#7364FF]/80 p-5 shadow-[0_18px_45px_rgba(39,206,154,0.2)] sm:aspect-[1.08/1] sm:rounded-[42px] sm:p-8">
+              <div className="animate-float-soft w-full max-w-[295px] rounded-2xl bg-white p-4 shadow-[0_18px_40px_rgba(0,0,0,0.14)] sm:p-5">
                 <p className="mb-3 text-center font-display text-[12.5px] font-semibold text-[#314655]">
                   E-commerce platform
                 </p>
-                <div className="grid grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
                   {[
                     'Shopify',
                     'Magento',
@@ -297,7 +297,7 @@ export function FeatureShowcase({ onOpenContact }: FeatureShowcaseProps) {
                   ].map((plugin) => (
                     <div
                       key={plugin}
-                      className="flex h-10 items-center justify-center rounded-lg border border-slate-100 bg-[#F7F8F9] px-2 font-display text-[11px] font-semibold text-[#314655] transition-colors duration-150 hover:border-[#26C896] hover:text-[#1CB98A]"
+                      className="flex h-10 items-center justify-center rounded-lg border border-slate-100 bg-[#F7F8F9] px-1.5 text-center font-display text-[10px] font-semibold leading-tight text-[#314655] transition-colors duration-150 hover:border-[#26C896] hover:text-[#1CB98A] sm:px-2 sm:text-[11px]"
                     >
                       {plugin}
                     </div>

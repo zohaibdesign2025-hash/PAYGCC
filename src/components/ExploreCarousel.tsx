@@ -96,7 +96,7 @@ export function ExploreCarousel({ onOpenContact }: ExploreCarouselProps) {
               return (
                 <article
                   key={card.title}
-                  className="group flex w-[320px] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-slate-200/70 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)] sm:w-[370px]"
+                  className="group flex w-[275px] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-slate-200/70 bg-white shadow-[0_8px_24px_rgba(15,23,42,0.04)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(15,23,42,0.09)] sm:w-[340px] lg:w-[370px]"
                 >
                   <div
                     className={`flex h-[190px] items-center justify-center overflow-hidden bg-gradient-to-br ${card.accent} p-6`}
